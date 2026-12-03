@@ -1,12 +1,21 @@
 import { Navigate } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
+import { useAuth } from "../context/auth";
 
-const PrivateRoute = ({ children, role }) => {
-  const { user } = useContext(AuthContext);
+const homeFor = (user) => (user?.role === "HR" ? "/hr" : "/employee");
 
-  if (!user) return <Navigate to="/" />;
-  if (role && user.role !== role) return <Navigate to="/" />;
+export const PrivateRoute = ({ children, role }) => {
+  const { user, isAuthenticated } = useAuth();
+
+  if (!isAuthenticated) return <Navigate to="/" replace />;
+  if (role && user.role !== role) return <Navigate to={homeFor(user)} replace />;
+
+  return children;
+};
+
+export const PublicRoute = ({ children }) => {
+  const { user, isAuthenticated } = useAuth();
+
+  if (isAuthenticated) return <Navigate to={homeFor(user)} replace />;
 
   return children;
 };

@@ -1,8 +1,8 @@
 const mongoose = require("mongoose");
 
 const taskSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  description: String,
+  title: { type: String, required: true, trim: true },
+  description: { type: String, default: "", trim: true },
   assignedTo: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",

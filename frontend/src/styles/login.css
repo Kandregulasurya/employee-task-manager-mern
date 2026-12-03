@@ -1,124 +1,267 @@
 /* ===============================
-   LOGIN PAGE
-================================= */
+   AUTH PAGES (login / register)
+================================ */
 
-.login-container {
+.auth-page {
   min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-
+  justify-content: center;
+  padding: 28px 20px;
   background: linear-gradient(
     135deg,
     var(--gradient-start),
     var(--gradient-end)
   );
-
-  padding: 20px;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Card */
-.login-container .card {
+/* Decorative background glow */
+.auth-page::before,
+.auth-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.auth-page::before {
+  width: 420px;
+  height: 420px;
+  top: -160px;
+  right: -120px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.auth-page::after {
+  width: 320px;
+  height: 320px;
+  bottom: -140px;
+  left: -100px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
   width: 100%;
-  max-width: 400px;
+  max-width: 940px;
+  min-height: 560px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
   background: var(--bg-card);
-  padding: 35px;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  text-align: center;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.35);
+  animation: fade-up 420ms ease-out both;
 }
 
-/* Title */
-.login-container h2 {
-  margin-bottom: 25px;
-  color: var(--primary);
-}
+/* ---------------- Brand panel ---------------- */
 
-/* Inputs */
-.login-container input {
-  width: 100%;
-  padding: 12px 14px;
-  margin-bottom: 18px;
-  border-radius: 10px;
-  border: 1px solid var(--border-light);
-  font-size: 14px;
-  transition: 0.3s ease;
-}
-
-.login-container input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
-}
-
-.selectoption{
-    margin-bottom: 18px;
-}
-/* Button */
-.login-container button {
-  width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: none;
-  background: var(--primary);
+.auth-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px;
   color: var(--text-light);
+  background: linear-gradient(
+    150deg,
+    rgba(15, 23, 42, 0.15),
+    rgba(15, 23, 42, 0.5)
+  ),
+    linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.auth-brand-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 20px;
+}
+
+.auth-aside h1 {
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+.auth-aside p {
   font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s ease;
+  line-height: 1.6;
+  opacity: 0.86;
+  max-width: 34ch;
 }
 
-.login-container button:hover {
-  background: var(--primary-dark);
-  transform: translateY(-2px);
+.auth-features {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  list-style: none;
 }
 
-/* Register Text */
-.login-container p {
-  margin-top: 15px;
+.auth-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
-  color: var(--text-dark);
-  transition: 0.3s ease;
 }
 
-.login-container p:hover {
+.auth-features span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 14px;
+}
+
+.auth-aside-footer {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+/* ---------------- Form card ---------------- */
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px;
+  background: var(--bg-card);
+}
+
+.auth-card-header {
+  margin-bottom: 24px;
+}
+
+.auth-card-header h2 {
+  font-size: 26px;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+.auth-card-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition);
+}
+
+.password-toggle:hover {
+  background: var(--bg-muted);
+  color: var(--text-dark);
+}
+
+.auth-submit {
+  margin-top: 6px;
+  padding: 13px 18px;
+  font-size: 15px;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  padding: 0 2px;
   color: var(--primary);
+  font-weight: 600;
+}
+
+.auth-switch button:hover {
   text-decoration: underline;
 }
 
-/* ===============================
-   RESPONSIVE DESIGN
-================================= */
+/* ---------------- Responsive ---------------- */
 
-/* Tablet */
-@media (max-width: 768px) {
-  .login-container .card {
-    padding: 25px;
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    min-height: auto;
+  }
+
+  .auth-aside {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 36px;
   }
 }
 
-/* Mobile */
 @media (max-width: 480px) {
-  .login-container {
-    padding: 15px;
+  .auth-page {
+    padding: 16px;
   }
 
-  .login-container .card {
-    padding: 20px;
-    border-radius: 12px;
+  .auth-card {
+    padding: 26px 20px;
   }
 
-  .login-container h2 {
-    font-size: 20px;
+  .auth-card-header h2 {
+    font-size: 22px;
   }
 
-  .login-container input {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .login-container button {
-    padding: 10px;
-    font-size: 14px;
+  .auth-row {
+    grid-template-columns: 1fr;
   }
 }

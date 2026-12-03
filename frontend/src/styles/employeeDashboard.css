@@ -1,261 +1,439 @@
 /* ===============================
-   BOARD LAYOUT
-================================= */
+   EMPLOYEE DASHBOARD
+================================ */
+
+.employee-page {
+  width: 95%;
+  max-width: 1280px;
+  margin: 28px auto 50px;
+}
+
+/* ---------------- Summary cards ---------------- */
+
+.emp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.emp-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.emp-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.emp-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: var(--radius);
+  font-size: 20px;
+}
+
+.emp-stat-icon.total {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.emp-stat-icon.progress {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.emp-stat-icon.completed {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.emp-stat-icon.pending {
+  background: var(--purple-bg);
+  color: var(--purple);
+}
+
+.emp-stat-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.emp-stat-text span {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.emp-stat-text strong {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------------- Board ---------------- */
 
 .board {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-top: 25px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
 }
-
-/* ===============================
-   COLUMN
-================================= */
 
 .column {
-  background: var(--bg-card);
-  padding: 20px;
-  border-radius: 16px;
-  min-height: 480px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-  border-top: 6px solid var(--primary);
   display: flex;
   flex-direction: column;
-  transition: 0.3s ease;
+  min-height: 440px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--primary);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), border-color var(--transition),
+    background var(--transition);
 }
 
-.column:hover {
-  transform: translateY(-4px);
+.column.not-started {
+  border-top-color: var(--primary);
 }
 
-/* Header */
+.column.in-progress {
+  border-top-color: var(--warning);
+}
+
+.column.completed {
+  border-top-color: var(--success);
+}
+
+/* Highlight the column under the dragged card */
+.column.drop-target {
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.column.is-over {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25),
+    var(--shadow);
+}
+
 .head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.head-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
 .head h2 {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
-/* Count Badge */
-.count {
+.head-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.not-started .head-dot {
   background: var(--primary);
-  color: var(--text-light);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
 }
 
-/* Default column border */
-.column {
-  border-top: 6px solid var(--primary);
+.in-progress .head-dot {
+  background: var(--warning);
 }
 
-/* Not Started */
-.column.not-started {
-  border-top: 6px solid blue;
+.completed .head-dot {
+  background: var(--success);
 }
 
-/* In Progress */
-.column.in-progress {
-  border-top: 6px solid yellow;
+.count {
+  min-width: 28px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
 }
-
-/* Completed */
-.column.completed {
-  border-top: 6px solid green;
-}
-
-/* ===============================
-   TASK LIST
-================================= */
 
 .taskList {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  flex-grow: 1;
+  gap: 12px;
+  flex: 1;
 }
 
-/* ===============================
-   TASK CARD
-================================= */
+/* ---------------- Task card ---------------- */
 
 .task-card {
-  background: var(--bg-light);
-  padding: 16px;
-  border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: 0.3s ease;
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  background: var(--bg-muted);
+  cursor: grab;
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition), opacity var(--transition);
 }
 
 .task-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card.not-started {
+  border-left-color: var(--primary);
+}
+
+.task-card.in-progress {
+  border-left-color: var(--warning);
+}
+
+.task-card.completed {
+  border-left-color: var(--success);
+}
+
+.task-card.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .task-card h4 {
-  font-size: 15px;
-  margin-bottom: 8px;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  word-break: break-word;
 }
 
-/* Status Badge */
-.status-badge {
-  display: inline-block;
-  background: var(--primary);
-  color: var(--text-light);
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 11px;
+.drag-handle {
+  flex: none;
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.task-desc {
+  font-size: 13px;
+  color: var(--text-muted);
   margin-bottom: 10px;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* ===============================
-   BUTTON GROUP
-================================= */
+.task-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.task-date {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ---------------- Status buttons ---------------- */
 
 .btn-group {
   display: flex;
-  flex-direction: row;
-  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 10px;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
 }
 
 .btn-group button {
   flex: 1;
-  min-width: 90px;
-  background: var(--primary);
-  color: var(--text-light);
-  border: none;
-  padding: 7px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: 0.3s ease;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition);
 }
 
 .btn-group button:hover {
-  background: var(--primary-dark);
-  transform: translateY(-2px);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-light);
+  transform: translateY(-1px);
 }
 
-/* ===============================
-   TASK CARD BASE
-================================= */
-
-.task-card {
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  color: #fff;
-  transition: 0.3s ease;
+.btn-group button:active {
+  transform: translateY(0);
 }
 
-.task-card h4 {
-  margin-bottom: 8px;
+.btn-group button.to-not-started:hover {
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
-.task-desc {
-  font-size: 14px;
-  margin-bottom: 10px;
-  opacity: 0.9;
+.btn-group button.to-in-progress:hover {
+  background: var(--warning);
+  border-color: var(--warning);
 }
 
-/* ===============================
-   STATUS COLORS
-================================= */
-
-/* 🔵 Not Started */
-.task-card.not-started {
-background: linear-gradient(rgba(0, 0, 255, 0.286), rgba(0, 0, 255, 0.155));  color: #000;
+.btn-group button.to-completed:hover {
+  background: var(--success);
+  border-color: var(--success);
 }
 
-/* 🟡 In Progress */
-.task-card.in-progress {
-  background: linear-gradient(rgba(255, 255, 0, 0.286), rgba(255, 255, 0, 0.155));
-  color: #000;
+/* ---------------- Column empty state ---------------- */
+
+.column .empty-state {
+  padding: 26px 14px;
+  background: transparent;
 }
 
-/* 🟢 Completed */
-.task-card.completed {
-  background: linear-gradient(rgba(144, 238, 144, 0.286), rgba(0, 128, 0, 0.155));
-  color: #000;
-}
-
-/* ===============================
-   STATUS BADGE
-================================= */
-
-.status-badge {
-  display: inline-block;
-  padding: 4px 10px;
+.column-drop-hint {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  margin-top: 4px;
+  border: 1.5px dashed var(--primary);
+  border-radius: var(--radius);
+  background: rgba(37, 99, 235, 0.06);
+  color: var(--primary);
   font-size: 12px;
-  border-radius: 20px;
-  color: #000;
-  background: rgba(149, 0, 255, 0.3);
-  margin-bottom: 10px;
+  font-weight: 600;
+  animation: fade-in 160ms ease-out;
 }
 
-/* ===============================
-   BUTTON GROUP
-================================= */
-
-.btn-group {
+.column.is-over .column-drop-hint {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
-.btn-group button {
-  padding: 5px 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 12px;
-}
-/* ===============================
-   RESPONSIVE DESIGN
-================================= */
+/* ---------------- Responsive ---------------- */
 
-/* Tablet */
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
+  .emp-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .board {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .column:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .employee-page {
+    width: 100%;
+    margin: 20px auto 40px;
+    padding: 0 14px;
+  }
+
+  .emp-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .emp-stat {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .emp-stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .emp-stat-text strong {
+    font-size: 18px;
+  }
+
+  .emp-stat-text span {
+    font-size: 10.5px;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .column:last-child {
+    grid-column: auto;
   }
 
   .column {
     min-height: auto;
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .board {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .column {
-    padding: 16px;
-  }
-
-  .head h2 {
-    font-size: 16px;
-  }
-
-  .task-card {
     padding: 14px;
   }
 
+  /* Touch devices don't support HTML5 drag and drop reliably, so the
+     status buttons become the primary control. */
+  .task-card {
+    cursor: default;
+  }
+
+  .drag-handle {
+    display: none;
+  }
+
   .btn-group button {
-    font-size: 11px;
-    padding: 6px;
+    min-height: 42px;
+    font-size: 12.5px;
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .emp-stats {
+    grid-template-columns: 1fr;
   }
 }

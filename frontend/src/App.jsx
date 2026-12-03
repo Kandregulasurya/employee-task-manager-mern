@@ -1,51 +1,85 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import PrivateRoute from "./components/PrivateRoute";
-import Login from "./pages/Login";
-import HRDashboard from "./pages/HRDashboard";
-import EmployeeDashboard from "./pages/EmployeeDashboard";
-import Register from "./pages/Register";
+import { PrivateRoute, PublicRoute } from "./components/PrivateRoute";
 import "./app.css";
+
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const HRDashboard = lazy(() => import("./pages/HRDashboard"));
+const EmployeeDashboard = lazy(() => import("./pages/EmployeeDashboard"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+const PageLoader = () => (
+  <div className="app-loader" role="status" aria-live="polite">
+    <span className="spinner spinner-dark" aria-hidden="true" />
+    <span>Loading workspace...</span>
+  </div>
+);
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-      <ToastContainer
+        <ToastContainer
           position="top-right"
-          autoClose={2000}
+          autoClose={2600}
           hideProgressBar={false}
           newestOnTop
           closeOnClick
           pauseOnHover
           draggable
           theme="colored"
+          limit={3}
         />
 
-        <Routes>
-          <Route path="/" element={<Login />} />
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
 
-          <Route
-            path="/hr"
-            element={
-              <PrivateRoute role="HR">
-                <HRDashboard />
-              </PrivateRoute>
-            }
-          />
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <PublicRoute>
+                  <Login />
+                </PublicRoute>
+              }
+            />
 
-          <Route
-            path="/employee"
-            element={
-              <PrivateRoute role="Employee">
-                <EmployeeDashboard />
-              </PrivateRoute>
-            }
-          />
-          <Route path="/register" element={<Register />} />
-        </Routes>
+            <Route
+              path="/register"
+              element={
+                <PublicRoute>
+                  <Register />
+                </PublicRoute>
+              }
+            />
+
+            <Route
+              path="/hr"
+              element={
+                <PrivateRoute role="HR">
+                  <HRDashboard />
+                </PrivateRoute>
+              }
+            />
+
+            <Route
+              path="/employee"
+              element={
+                <PrivateRoute role="Employee">
+                  <EmployeeDashboard />
+                </PrivateRoute>
+              }
+            />
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </AuthProvider>
   );
